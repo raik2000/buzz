@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quizbuzz Soundcheck</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#1a1040;color:#fff;max-width:760px;margin:0 auto;padding:20px}
+h1{font-size:1.5rem}h2{margin:1.4em 0 .4em;color:#ffd21f;font-size:1.1rem}
+button{font:inherit;font-weight:700;margin:4px;padding:.6em 1em;border:0;border-radius:999px;background:#e5233b;color:#fff;cursor:pointer}
+button.stop{background:#2a1c66}p{color:#a89ddc}
+</style></head><body>
+<h1>🔊 Soundcheck</h1>
+<p>Hier kannst du alle Geräusche und Melodien einzeln anhören. Wenn etwas schlecht klingt oder schwer zu erkennen ist, sag mir den Namen.</p>
+<button class="stop" id="stop">⏹ Stopp</button>
+<h2>Geräusche</h2><div id="g"></div>
+<h2>Melodien</h2><div id="m"></div>
+<script>const CATS={},ALLQ=[];</script>
+<script src="klaenge.js"></script>
+<script>
+let cur=null;
+const play=id=>{try{cur&&cur.stop()}catch(e){}cur=playSound(id)};
+document.getElementById('stop').onclick=()=>{try{cur&&cur.stop()}catch(e){}};
+const mk=(box,id,n)=>{const b=document.createElement('button');b.textContent='▶ '+n;b.onclick=()=>play(id);document.getElementById(box).append(b)};
+Object.entries(SOUNDS).forEach(([id,s])=>mk('g',id,s.n));
+Object.entries(MELODIEN).forEach(([id,m])=>mk('m','mel:'+id,m.n));
+</script></body></html>

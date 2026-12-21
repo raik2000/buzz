@@ -1,7 +1,7 @@
-/* Fragenkatalog: [Kategorie, Frage, RICHTIGE Antwort, falsch, falsch, falsch]
+/* Fragenkatalog: [Kategorie, Frage, RICHTIGE Antwort, falsch, falsch, falsch, optional: Bild (SVG-Code oder Emoji)]
    Die richtige Antwort steht immer an erster Stelle, das Spiel mischt die Reihenfolge selbst.
    Neue Fragen einfach als weitere Zeile ergänzen. */
-const CATS={geo:"Geografie",wissen:"Allgemeinwissen",m80:"Musik 80er",m90:"Musik 90er",m00:"Musik 2000er"};
+const CATS={geo:"Geografie",wissen:"Allgemeinwissen",m80:"Musik 80er",m90:"Musik 90er",m00:"Musik 2000er",flag:"Flaggen",tier:"Tierbilder"};
 const ALLQ=[
 /* ---------- Geografie ---------- */
 ["geo","Was ist die Hauptstadt von Kanada?","Ottawa","Toronto","Montreal","Vancouver"],
@@ -108,4 +108,55 @@ const ALLQ=[
 ["m00","Welches französische Duo tritt mit Roboterhelmen auf?","Daft Punk","Air","Justice","Cassius"],
 ["m00","Welches deutsche Pop-Duo hatte 2007 den Hit „Vom selben Stern“?","Ich + Ich","Juli","Silbermond","2raumwohnung"],
 ["m00","Welche Band veröffentlichte 2004 das Album „American Idiot“?","Green Day","Blink-182","The Offspring","Sum 41"]
+];
+
+/* ---------- Bildfragen: Flaggen (SVG, ohne externe Dateien) ---------- */
+const _fl=s=>`<svg viewBox="0 0 90 60" class="flag" role="img" aria-hidden="true">${s}<rect width="90" height="60" fill="none" stroke="#0004" stroke-width="2"/></svg>`;
+const _hs=c=>c.map((x,i)=>`<rect y="${i*60/c.length}" width="90" height="${60/c.length}" fill="${x}"/>`).join('');
+const _vs=c=>c.map((x,i)=>`<rect x="${i*90/c.length}" width="${90/c.length}" height="60" fill="${x}"/>`).join('');
+const _cross=(bg,c1,w,x,c2)=>`<rect width="90" height="60" fill="${bg}"/><rect x="${x}" width="${w}" height="60" fill="${c1}"/><rect y="${30-w/2}" width="90" height="${w}" fill="${c1}"/>`+(c2?`<rect x="${x+(w-w/2)/2}" width="${w/2}" height="60" fill="${c2}"/><rect y="${30-w/4}" width="90" height="${w/2}" fill="${c2}"/>`:'');
+const FLAGS=[
+["Frankreich",_vs(["#0055a4","#fff","#ef4135"])],
+["Italien",_vs(["#009246","#fff","#ce2b37"])],
+["Deutschland",_hs(["#000","#dd0000","#ffce00"])],
+["Irland",_vs(["#169b62","#fff","#ff883e"])],
+["Niederlande",_hs(["#ae1c28","#fff","#21468b"])],
+["Belgien",_vs(["#000","#fdda24","#ef3340"])],
+["Österreich",_hs(["#ed2939","#fff","#ed2939"])],
+["Polen",_hs(["#fff","#dc143c"])],
+["Japan",'<rect width="90" height="60" fill="#fff"/><circle cx="45" cy="30" r="18" fill="#bc002d"/>'],
+["Schweiz",'<rect width="90" height="60" fill="#d52b1e"/><rect x="38" y="12" width="14" height="36" fill="#fff"/><rect x="27" y="23" width="36" height="14" fill="#fff"/>'],
+["Schweden",_cross("#006aa7","#fecc00",12,26)],
+["Dänemark",_cross("#c8102e","#fff",10,26)],
+["Finnland",_cross("#fff","#003580",14,24)],
+["Ungarn",_hs(["#ce2939","#fff","#477050"])],
+["Russland",_hs(["#fff","#0039a6","#d52b1e"])],
+["Norwegen",_cross("#ba0c2f","#fff",18,24,"#00205b")]
+];
+/* ---------- Bildfragen: Tiere (Emoji) ---------- */
+const TIERE=[["🦒","Giraffe"],["🐘","Elefant"],["🦘","Känguru"],["🐧","Pinguin"],["🦓","Zebra"],["🐼","Panda"],["🦁","Löwe"],["🐙","Oktopus"],["🦔","Igel"],["🦥","Faultier"],["🐢","Schildkröte"],["🦉","Eule"]];
+(function(){
+ const pick=(names,not)=>{const o=names.filter(n=>n!==not);for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return o.slice(0,3)};
+ const fn=FLAGS.map(x=>x[0]),tn=TIERE.map(x=>x[1]);
+ FLAGS.forEach(([n,s])=>ALLQ.push(["flag","Zu welchem Land gehört diese Flagge?",n,...pick(fn,n),_fl(s)]));
+ TIERE.forEach(([e,n])=>ALLQ.push(["tier","Welches Tier ist das?",n,...pick(tn,n),e]));
+})();
+
+/* ---------- Schätzfragen (nur bei aktivierten Minispielen): [„sch“, Frage, Lösung, Einheit] ---------- */
+const ESTQ=[
+["sch","Wie hoch ist der Mount Everest?",8849,"Meter"],
+["sch","In welchem Jahr sank die Titanic?",1912,""],
+["sch","In welchem Jahr kam das erste iPhone auf den Markt?",2007,""],
+["sch","Wie viele Einwohner hat Deutschland ungefähr?",84,"Millionen"],
+["sch","Wie viele Tasten hat ein Klavier?",88,""],
+["sch","Wie lang ist die Donau?",2850,"Kilometer"],
+["sch","Wie weit ist der Mond im Durchschnitt von der Erde entfernt?",384400,"Kilometer"],
+["sch","Wie viele Meter lang ist ein Marathon?",42195,"Meter"],
+["sch","Wie hoch ist die Zugspitze?",2962,"Meter"],
+["sch","Wie lang ist der Rhein?",1233,"Kilometer"],
+["sch","In welchem Jahr landeten die ersten Menschen auf dem Mond?",1969,""],
+["sch","In welchem Jahr ging MTV in den USA auf Sendung?",1981,""],
+["sch","In welchem Jahr erschien Michael Jacksons Album „Thriller“?",1982,""],
+["sch","In welchem Jahr wurde der Euro als Bargeld eingeführt?",2002,""],
+["sch","Wie viele Sekunden hat ein Tag?",86400,"Sekunden"]
 ];
