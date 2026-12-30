@@ -1,5 +1,5 @@
 /* ===================================================================
-   datenbank.js – Fragen-Datenbank (wird NACH fragen.js und klaenge.js geladen)
+   datenbank.js – Fragen-Datenbank (wird nach fragen.js geladen)
    Faktentabellen -> daraus werden beim Laden Tausende Fragen erzeugt.
    Zeilenformat in den Tabellen: Feld|Feld|Feld   (# = Kommentar)
    Jede Frage trägt ein "tag" (Thema), damit im selben Spiel nie zwei Fragen
@@ -9,8 +9,15 @@
 const T=s=>s.trim().split('\n').map(l=>l.trim()).filter(l=>l&&l[0]!=='#').map(l=>l.split('|').map(x=>x.trim()));
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const ds=(pool,right,n=3)=>sh([...new Set(pool)].filter(x=>x&&x!==right)).slice(0,n);
-const seen=new Set(ALLQ.map(r=>r[0]+'|'+r[1]+'|'+r[2]));
-const add=(cat,q,right,wr,tag)=>{if(!right||wr.length<3||wr.includes(right))return;const k=cat+'|'+q+'|'+right;if(seen.has(k))return;seen.add(k);ALLQ.push([cat,q,right,wr[0],wr[1],wr[2],null,null,tag||null])};
+const seen=new Map(ALLQ.map(r=>[r[0]+'|'+r[1]+'|'+r[2],r]));
+const add=(cat,q,right,wr,tag)=>{
+ if(!right||wr.length<3||wr.includes(right))return;
+ const k=cat+'|'+q+'|'+right,existing=seen.get(k);
+ // Handgeschriebene Fragen behalten ihre Antworten und erhalten dasselbe Thema wie die Gegenfrage.
+ if(existing){if(tag&&!existing[8])existing[8]=tag;return}
+ const row=[cat,q,right,wr[0],wr[1],wr[2],null,null,tag||null];
+ seen.set(k,row);ALLQ.push(row);
+};
 const yr=(y,m=1,max=2026)=>ds([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6].map(d=>y+d*m).filter(v=>v>0&&v<=max).map(String),String(y));
 const KN={E:'Europa',A:'Asien',AF:'Afrika',N:'Nordamerika',S:'Südamerika',O:'Australien/Ozeanien'};
 window.DBH={T,sh,ds,add,yr,KN};

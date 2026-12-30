@@ -1,0 +1,115 @@
+{
+  "titel": "Köpfchen gefragt",
+  "fragen": [
+    {
+      "kategorie": "Wortspiele",
+      "frage": "Welches Wort liest sich von vorn und hinten gleich?",
+      "antworten": [
+        "Wolke",
+        "Regal",
+        "Radar",
+        "Gabel"
+      ],
+      "richtig": 3
+    },
+    {
+      "kategorie": "Kopfrechnen",
+      "frage": "Vier Freunde stoßen jeweils einmal miteinander an. Wie oft klirren die Gläser insgesamt?",
+      "antworten": [
+        "4",
+        "6",
+        "8",
+        "12"
+      ],
+      "richtig": 2
+    },
+    {
+      "kategorie": "Knobeln",
+      "frage": "Du überholst beim Rennen die Person auf Platz zwei. Auf welchem Platz bist du jetzt?",
+      "antworten": [
+        "Erster",
+        "Zweiter",
+        "Dritter",
+        "Vierter"
+      ],
+      "richtig": 2
+    },
+    {
+      "kategorie": "Zeitgefühl",
+      "frage": "Wie viele Monate im Jahr haben mindestens 28 Tage?",
+      "antworten": [
+        "1",
+        "2",
+        "11",
+        "12"
+      ],
+      "richtig": 4
+    },
+    {
+      "kategorie": "Kopfrechnen",
+      "frage": "Eine Pizza hat acht Stücke. Du isst ein Viertel. Wie viele Stücke bleiben übrig?",
+      "antworten": [
+        "6",
+        "2",
+        "4",
+        "7"
+      ],
+      "richtig": 1
+    },
+    {
+      "kategorie": "Wortspiele",
+      "frage": "Welches Wort ergibt rückwärts gelesen das Wort „Lager“?",
+      "antworten": [
+        "Lage",
+        "Nebel",
+        "Regal",
+        "Gabel"
+      ],
+      "richtig": 3
+    },
+    {
+      "kategorie": "Zeitgefühl",
+      "frage": "Gestern war Mittwoch. Welcher Tag ist übermorgen?",
+      "antworten": [
+        "Donnerstag",
+        "Freitag",
+        "Sonntag",
+        "Samstag"
+      ],
+      "richtig": 4
+    },
+    {
+      "kategorie": "Knobeln",
+      "frage": "Was wird beim Abtrocknen selbst immer nasser?",
+      "antworten": [
+        "Ein Handtuch",
+        "Eine Uhr",
+        "Ein Bleistift",
+        "Ein Würfel"
+      ],
+      "richtig": 1
+    },
+    {
+      "kategorie": "Kopfrechnen",
+      "frage": "Wie viele Minuten sind eineinhalb Stunden?",
+      "antworten": [
+        "75",
+        "90",
+        "105",
+        "120"
+      ],
+      "richtig": 2
+    },
+    {
+      "kategorie": "Knobeln",
+      "frage": "Wie viele Schuhe braucht ein Tausendfüßler mit genau 42 Beinen, wenn er schon sieben Paar trägt?",
+      "antworten": [
+        "14",
+        "21",
+        "28",
+        "35"
+      ],
+      "richtig": 3
+    }
+  ]
+}
